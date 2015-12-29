@@ -33,7 +33,7 @@ Make sure the following options are selected:
 ----
 
 The following command will copy the kernel configuration and open the kernel
-menuconfig interface. Use it only if you need too modify kernel configuration.
+menuconfig interface. Use it only if you need to modify kernel configuration.
 
 ----
 make kernel_menuconfig

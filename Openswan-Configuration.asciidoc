@@ -1,0 +1,101 @@
+= Openswan Configuration
+
+* Openswan configuration is managed by two files:
+
+** **/etc/ipsec.conf** - master configuration file. Further *.conf
+configuration files can be created in /etc/ipsec.d for individual
+configurations.
+
+** **/etc/ipsec.secrets** - master secrets file. Further *.secrets files can be
+created in /etc/ipsec.d for individual configurations.
+
+== Sample IPsec tunnel configuration between two devices
+
+* First device setup:
+
+** Local network: 192.168.2.0/24
+** Local network device IP adress: 192.168.2.1
+** WAN interface IP address: 192.168.0.1
+
+Contents of file /etc/ipsec.conf:
+
+```
+config setup
+    interfaces="ipsec0=eth0"    	# Virtual/physical interfaces
+    klipsdebug="none"           	# Debug KLIPS
+    putodebug="none"            	# Debug PLUTO
+
+conn dsmp_psk_vpn
+    type=tunnel				# Type of the connection: tunnel(default),passthrough,transport,reject,drop
+    authby=secret
+    left=192.168.0.1			# First device wan IP address
+    leftsubnet=192.168.2.0/24		# First device local network subnet
+    right=192.168.0.2			# Second device wan IP address
+    rightsubnet=192.168.1.0/24		# Second device local network subnet
+    leftsourceip=192.168.2.1		# First device IP address in local network
+    rightsourceip=192.168.1.1		# Second device IP address in local network
+    auto=start                     	# Start this connection at startup
+```
+
+Contents of file /etc/ipsec.secrets:
+
+
+```
+192.168.0.2 192.168.0.1:  PSK "testsecret"
+```
+
+* Second device setup:
+
+** Local network: 192.168.1.0/24
+** Local network device IP: 192.168.1.1
+** WAN interface IP adress: 192.168.0.2
+
+Contents of file /etc/ipsec.conf:
+
+
+```
+config setup
+    interfaces="ipsec0=eth0"    	# Virtual/physical interfaces
+    klipsdebug="none"             	# Debug KLIPS
+    plutodebug="none"             	# Debug PLUTO
+
+conn dsmp_psk_vpn
+    type=tunnel				# type of the connection: tunnel(default),passthrough,transport,reject,drop
+    authby=secret
+    left=192.168.0.2			# Second device wan IP address
+    leftsubnet=192.168.1.0/24		# Second device local network subnet
+    right=192.168.0.1              	# First device wan IP address
+    rightsubnet=192.168.2.0/24		# First device local network subnet
+    leftsourceip=192.168.1.1		# Second device IP address in local network
+    rightsourceip=192.168.2.1		# First device IP address in local network
+    auto=start                     	# Start this connection at startup
+
+```
+
+Contents of file /etc/ipsec.secrets:
+
+
+```
+192.168.0.1 192.168.0.2:  PSK "testsecret"
+```
+
+* To increase tunnel performance, execute the following command to use CESA hw
+acceleration on both cpu cores:
+
+```
+echo 2 > /proc/irq/52/smp_affinity
+```
+
+* Start Openswan on each board by executing the ipsec restart sequence found in
+the /etc/init.d directory. The files in this directory are used to
+automatically start services when Linux boots. Here we are doing the steps
+manually to verify that the services start.
+
+```
+# /etc/init.d/ipsec restart
+```
+
+* Verfiy connectivity inside the tunnel:
+
+** Ping second device from first with "ping 192.168.1.1"
+** Ping first device from second with "ping 192.168.2.1"

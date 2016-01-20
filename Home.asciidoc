@@ -23,3 +23,7 @@ In case you would like to use already compiled and tested binaries those can be
 found link:https://github.com/MarvellEmbeddedProcessors/openwrt-misc/tree/openwrt-14.07-a38x-bin-15t1/bin/mvebu[here].
 
 image::https://raw.githubusercontent.com/wiki/MarvellEmbeddedProcessors/openwrt-bb/luci.png[LuCI interface]
+
+== IPsec
+
+* link:https://github.com/MarvellEmbeddedProcessors/openwrt-bb/wiki/Openswan-Configuration[Openswan Configuration]

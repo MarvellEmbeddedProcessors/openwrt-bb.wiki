@@ -1,0 +1,34 @@
+After successful deployment of the initial release on January 23, 2016 a new
+Marvell OpenWrt release has been provided to the community. This release is
+named +openwrt-14.07-15t1.1+ and it provides the following:
+
+* OpenWrt Samba version 3.6 is now enabled by default in config-full
+configuration
+
+* Openswan package with support for Hardware acceleration is available and
+selected by default in config-full
+
+* Few kernel options are also enabled by default in order to provide support
+for the above
+
+* This release also brings the update from _15T1p4_ to _15T1p7_ kernel provided
+by Marvell.
+
+If you are a new user just follow the instructions as shown on the Wiki. If you
+already have the previous release and now you wish to migrate to the new one
+the following is needed:
+
+* In +openwrt-kernel+ git repository switch to branch +openwrt-14.07-15t1.1+ 
+
+* As for the OpenWrt +openwrt-misc+ git repository fetch the latest changes in branches
+_openwrt-14.07-a38x-dl-15t1_, openwrt-14.07-a38x-docs-15t1.
+
+* The packages feed in +openwrt-packages+ git repo needs to be updated as well
+
+* In +openwrt-bb+ git fetch the newest changes
+** Copy the latest feeds and configuration from +openwrt-misc+ git the feeds
+from OpenWrt the usual way. Of course don't forget to run
+_./scripts/feeds update_ and _./scripts/feeds install_.
+
+At this point you have the latest code ready on your computer and are ready to
+continue with standard OpenWrt work-flow.

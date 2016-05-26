@@ -3,7 +3,7 @@
 The Following configuration use the baseline of Openwrt, and extend it to support Marvell Propriety Software:
 
 * ADP - Accelerated Data Path
-* MMP - Marvell MultiMedia Processor
+* MMP - Marvell Media Processing
 
 ----
 cd marvell-openwrt-bb

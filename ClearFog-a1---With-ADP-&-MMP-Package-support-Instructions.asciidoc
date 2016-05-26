@@ -46,7 +46,7 @@ To choose the MMP package make sure the following options are selected:
 ----
 Kernel modules  ---> 
 Other modules  --->
- <*> kmod-mmp..... MMP - Marvell Multimedia Processor - VoIP  ---> 
+ <*> kmod-mmp..... MMP - Marvell Media Processing - VoIP  ---> 
 ----
 *_when choosing the mmp package please make sure you have the mmp-sdk in your dl dir in openwrt. if you don't have it the compilation will fail._*
 

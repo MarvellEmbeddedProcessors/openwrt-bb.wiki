@@ -53,7 +53,7 @@ For more info on the MMP please look at: link:https://github.com/MarvellEmbedded
 
 ==== To continue config please use: link:https://github.com/MarvellEmbeddedProcessors/openwrt-bb/wiki/ClearFog-a1-Instructions[link] section:Flashing the image on SD card
 
-anchor:anchor-1[]
+[[anchor-1]]
 test anchors
 
  

@@ -1,6 +1,6 @@
 = Config for ADP & MMP Packages
 
-The Following configuration use the baseline of Openwrt, and extend it you support Marvell Propriety Software:
+The Following configuration use the baseline of Openwrt, and extend it to support Marvell Propriety Software:
 
 * ADP - Accelerated Data Path
 * MMP - Marvell MultiMedia Processor

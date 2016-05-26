@@ -9,7 +9,8 @@ The Following configuration use the baseline of Openwrt, and extend it to suppor
 cd marvell-openwrt-bb
 wget https://raw.githubusercontent.com/MarvellEmbeddedProcessors/openwrt-marvell-swip/configs/.config -O .config
 wget https://raw.githubusercontent.com/MarvellEmbeddedProcessors/openwrt-marvell-swip/configs/target/linux/mvebu/config-3.10 -O target/linux/mvebu/config-3.10 -O target/linux/mvebu/config-3.10
-
+----
+----
 change dir to kernel path (cd linux-3.10.70-2015_T1.1)
 wget https://raw.githubusercontent.com/MarvellEmbeddedProcessors/openwrt-marvell-swip/configs/kernel_dir/arch/arm/boot/dts/armada-388-clearfog-ADP-support.dts -O arch/arm/boot/dts/armada-388-clearfog.dts
 ----

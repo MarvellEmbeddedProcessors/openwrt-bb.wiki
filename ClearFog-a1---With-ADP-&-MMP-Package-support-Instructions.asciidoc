@@ -1,0 +1,56 @@
+= Config for ADP & MMP Packages
+
+The Following configuration use the baseline of Openwrt, and extend it you support Marvell Propriety Software:
+
+* ADP - Accelerated Data Path
+* MMP - Marvell MultiMedia Processor
+
+----
+cd marvell-openwrt-bb
+wget https://raw.githubusercontent.com/MarvellEmbeddedProcessors/openwrt-marvell-swip/configs/.config -O .config
+wget https://raw.githubusercontent.com/MarvellEmbeddedProcessors/openwrt-marvell-swip/configs/target/linux/mvebu/config-3.10 -O target/linux/mvebu/config-3.10 -O target/linux/mvebu/config-3.10
+
+change dir to kernel path (cd linux-3.10.70-2015_T1.1)
+wget https://raw.githubusercontent.com/MarvellEmbeddedProcessors/openwrt-marvell-swip/configs/kernel_dir/arch/arm/boot/dts/armada-388-clearfog-ADP-support.dts -O arch/arm/boot/dts/armada-388-clearfog.dts
+----
+
+
+----
+make menuconfig
+----
+
+Make sure the following options are selected:
+
+----
+ Target System (Marvell Armada 37x/38x/XP)  --->
+
+ Target Profile (SolidRun ClearFog a1 board)  --->
+
+ [*] Advanced configuration options (for developers)  --->
+	(/opt/kernel/marvell/linux-3.10.70-2015_T1.1/) Use external kernel tree
+----
+
+To choose the ADP package make sure the following options are selected:
+----
+Kernel modules  ---> 
+Other modules  --->
+<*> kmod-adp
+----
+*_when choosing the adp package please make sure you have the adp-sdk in your dl dir in openwrt. if you don't have it the compilation will fail._*
+
+For more info on the ADP and inside configs please look at: link:https://github.com/MarvellEmbeddedProcessors/openwrt-marvell-swip/tree/packages/adp[ADP Config]
+
+
+To choose the MMP package make sure the following options are selected:
+----
+Kernel modules  ---> 
+Other modules  --->
+ <*> kmod-mmp..... MMP - Marvell Multimedia Processor - VoIP  ---> 
+----
+*_when choosing the mmp package please make sure you have the mmp-sdk in your dl dir in openwrt. if you don't have it the compilation will fail._*
+
+For more info on the MMP please look at: link:https://github.com/MarvellEmbeddedProcessors/openwrt-marvell-swip/tree/packages/mmp[MMP Config]
+
+==== To continue config please use: link:https://github.com/MarvellEmbeddedProcessors/openwrt-bb/wiki/ClearFog-a1-Instructions[link] section:Flashing the image on SD card
+
+ 

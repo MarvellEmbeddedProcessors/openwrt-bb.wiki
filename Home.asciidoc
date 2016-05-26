@@ -13,7 +13,7 @@ After that you can follow the more detailed instructions per board:
 
 * link:https://github.com/MarvellEmbeddedProcessors/openwrt-bb/wiki/385-DB-AP-Instructions[385 DB AP]
 * link:https://github.com/MarvellEmbeddedProcessors/openwrt-bb/wiki/ClearFog-a1-Instructions[ClearFog a1]
-* link:https://github.com/MarvellEmbeddedProcessors/openwrt-bb/wiki/ClearFog-a1---With-ADP-&-MMP-Package-support-Instructions[ClearFog a1 - with MMP and ADP packages support]
+* link:https://github.com/MarvellEmbeddedProcessors/openwrt-bb/wiki/ClearFog-a1-With-ADP-&-MMP-Package-support-Instructions[ClearFog a1 - with MMP and ADP packages support]
 
 As a last step proceed with the
 link:https://github.com/MarvellEmbeddedProcessors/openwrt-bb/wiki/Building-Marvell-OpenWrt[build]
